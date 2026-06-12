@@ -22,7 +22,7 @@ export default function Edit({product}) {
 
             <div className="container py-4">
 
-                <h2 className="fw-bold mb-4">Créer un produit</h2>
+                <h2 className="fw-bold mb-4">Modifier un produit</h2>
 
                 <div className="card shadow-sm border-0">
                     <div className="card-body">

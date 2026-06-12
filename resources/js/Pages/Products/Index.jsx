@@ -66,14 +66,14 @@ export default function Index({ products }) {
                                                     href={route('products.edit', p.id)}
                                                     className="btn btn-sm btn-outline-primary me-2"
                                                 >
-                                                    Edit
+                                                    Modifier
                                                 </Link>
 
                                                 <button
                                                     onClick={() => destroy(p.id)}
                                                     className="btn btn-sm btn-outline-danger"
                                                 >
-                                                    Delete
+                                                    Supprimer
                                                 </button>
 
                                             </td>

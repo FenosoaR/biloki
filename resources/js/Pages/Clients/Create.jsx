@@ -55,7 +55,7 @@ export default function Create() {
 
 
                             <div>
-                        <label>Telephone</label>
+                        <label>Téléphone</label>
                         <input
                             className="w-full border p-2"
                             value={data.phone}

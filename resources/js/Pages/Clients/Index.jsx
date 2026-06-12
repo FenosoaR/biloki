@@ -39,6 +39,7 @@ export default function Index({ clients }) {
                                     <th>Prénom</th>
                                     <th>Nom</th>
                                     <th>Email</th>
+                                    <th>Téléphone</th>
                                     <th className="text-end">Actions</th>
                                 </tr>
                             </thead>
@@ -49,20 +50,21 @@ export default function Index({ clients }) {
                                         <td>{c.firstname}</td>
                                         <td>{c.lastname}</td>
                                         <td>{c.email}</td>
+                                        <td>{c.phone}</td>
                                         <td className="text-end">
 
                                             <Link
                                                 href={route('clients.edit', c.id)}
                                                 className="btn btn-sm btn-outline-primary me-2"
                                             >
-                                                Edit
+                                                Modifier
                                             </Link>
 
                                             <button
                                                 onClick={() => destroy(c.id)}
                                                 className="btn btn-sm btn-outline-danger"
                                             >
-                                                Delete
+                                                Supprimer
                                             </button>
 
                                         </td>

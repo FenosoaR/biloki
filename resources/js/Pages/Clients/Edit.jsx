@@ -20,7 +20,7 @@ export default function Edit({client}) {
 
             <div className="container py-4">
 
-                <h2 className="fw-bold mb-4">Créer un client</h2>
+                <h2 className="fw-bold mb-4">Modifier un client</h2>
 
                 <div className="card shadow-sm border-0">
                     <div className="card-body">
@@ -53,7 +53,7 @@ export default function Edit({client}) {
                             </div>
 
                             <div>
-                        <label>Telephone</label>
+                        <label>Téléphone</label>
                         <input
                             className="w-full border p-2"
                             value={data.phone}
