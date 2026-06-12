@@ -55,7 +55,9 @@ class ClientController extends Controller
      */
     public function edit(Client $client)
     {
-        //
+        return Inertia::render('Clients/Edit' , [
+            'client' =>$client
+        ]);
     }
 
     /**
@@ -63,7 +65,15 @@ class ClientController extends Controller
      */
     public function update(Request $request, Client $client)
     {
-        //
+        $request->validate([
+            'firstname' => 'required',
+            'lastname' => 'required',
+            'email' => 'required|email',
+       ]);
+
+       $client->update($request->all());
+
+       return redirect()->route('clients.index');
     }
 
     /**
@@ -71,6 +81,7 @@ class ClientController extends Controller
      */
     public function destroy(Client $client)
     {
-        //
+        $client->delete();
+        return redirect()->route('clients.index');
     }
 }

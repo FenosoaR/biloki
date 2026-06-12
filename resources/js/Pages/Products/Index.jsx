@@ -3,8 +3,8 @@ import { Head, Link, router } from '@inertiajs/react';
 
 export default function Index({ products }) {
 
-    const deleteProduct = (id) => {
-        if (confirm("Voulez-vous vraiment supprimer ce produit ?")) {
+    const destroy = (id) => {
+        if (confirm("Supprimer ce produit ?")) {
             router.delete(route('products.destroy', id));
         }
     };
@@ -13,53 +13,80 @@ export default function Index({ products }) {
         <AuthenticatedLayout>
             <Head title="Produits" />
 
-            <div className="p-6">
-                <div className="flex justify-between mb-4">
-                    <h1 className="text-2xl font-bold">Liste des produits</h1>
+            <div className="container-fluid py-4">
+
+                {/* Header */}
+                <div className="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 className="fw-bold mb-0">Produits</h2>
+                        <small className="text-muted">Gestion des produits</small>
+                    </div>
 
                     <Link
                         href={route('products.create')}
-                        className="bg-blue-600 text-white px-4 py-2 rounded"
+                        className="btn btn-primary shadow-sm"
                     >
-                        + Ajouter
+                        + Ajouter produit
                     </Link>
                 </div>
 
-                <table className="w-full border">
-                    <thead>
-                        <tr className="bg-gray-100">
-                            <th className="p-2 border">Nom</th>
-                            <th className="p-2 border">Prix</th>
-                            <th className="p-2 border">Stock</th>
-                            <th className="p-2 border">Actions</th>
-                        </tr>
-                    </thead>
+                {/* Table */}
+                <div className="card border-0 shadow-sm">
+                    <div className="card-body">
 
-                    <tbody>
-                        {products.map((product) => (
-                            <tr key={product.id}>
-                                <td className="p-2 border">{product.name}</td>
-                                <td className="p-2 border">{product.price}</td>
-                                <td className="p-2 border">{product.stock}</td>
-                                <td className="p-2 border space-x-2">
-                                    <Link
-                                        href={route('products.edit', product.id)}
-                                        className="text-blue-600"
-                                    >
-                                        Edit
-                                    </Link>
+                        <div className="table-responsive">
+                            <table className="table align-middle">
 
-                                    <button
-                                        onClick={() => deleteProduct(product.id)}
-                                        className="text-red-600"
-                                    >
-                                        Delete
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                                <thead className="table-light">
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Description</th>
+                                        <th>Prix</th>
+                                        <th>Stock</th>
+                                        <th className="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {products.map((p) => (
+                                        <tr key={p.id}>
+                                            <td className="fw-semibold">{p.name}</td>
+                                            <td className="text-muted">
+                                                {p.description?.slice(0, 40)}
+                                            </td>
+                                            <td>{p.price} €</td>
+                                            <td>
+                                                <span className="badge bg-info text-dark">
+                                                    {p.stock}
+                                                </span>
+                                            </td>
+                                            <td className="text-end">
+
+                                                <Link
+                                                    href={route('products.edit', p.id)}
+                                                    className="btn btn-sm btn-outline-primary me-2"
+                                                >
+                                                    Edit
+                                                </Link>
+
+                                                <button
+                                                    onClick={() => destroy(p.id)}
+                                                    className="btn btn-sm btn-outline-danger"
+                                                >
+                                                    Delete
+                                                </button>
+
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
         </AuthenticatedLayout>
     );
